@@ -36,23 +36,35 @@
   function drawAttract(dt) {
     attractT += dt;
     ctx.imageSmoothingEnabled = false;
-    ctx.fillStyle = "#1d5a28";
+    ctx.fillStyle = "#102033";
     ctx.fillRect(0, 0, 480, 270);
+    for (let i = 0; i < 90; i++) {
+      ctx.fillStyle = i % 2 ? "#ff8200" : "#f4f0e0";
+      ctx.fillRect((i * 19) % 480, 8 + (i * 7) % 28, 2, 2);
+    }
     for (let i = 0; i < 12; i++) {
-      ctx.fillStyle = i % 2 ? "#248033" : "#1f6b2c";
-      ctx.fillRect(i * 40, 40, 40, 180);
+      ctx.fillStyle = i % 2 ? "#2f9a3c" : "#248433";
+      ctx.fillRect(i * 40, 42, 40, 190);
+      ctx.fillStyle = "rgba(255,255,255,0.7)";
+      ctx.fillRect(i * 40, 42, 1, 190);
     }
     ctx.fillStyle = "#ff8200";
-    ctx.fillRect(0, 40, 36, 180);
+    ctx.fillRect(0, 42, 40, 190);
     ctx.fillStyle = "#9e1b32";
-    ctx.fillRect(444, 40, 36, 180);
-    const x = 80 + (Math.sin(attractT) * 0.5 + 0.5) * 280;
-    ctx.fillStyle = "#ff8200";
-    ctx.fillRect(x, 130, 8, 10);
+    ctx.fillRect(440, 42, 40, 190);
     ctx.fillStyle = "#fff";
-    ctx.fillRect(x, 140, 8, 8);
-    ctx.fillStyle = "#7a3e12";
-    ctx.fillRect(x + 8, 138, 5, 3);
+    ctx.font = "8px Courier New";
+    ctx.fillText("50", 232, 56);
+    const x = 90 + (Math.sin(attractT) * 0.5 + 0.5) * 260;
+    const bob = Math.floor(attractT * 8) % 2;
+    ctx.fillStyle = "#ff8200";
+    ctx.fillRect(x - 4, 128, 9, 6);
+    ctx.fillRect(x - 3, 120, 8, 6);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(x - 3, 134, 3, 6 + bob);
+    ctx.fillRect(x + 1, 134, 3, 7 - bob);
+    ctx.fillStyle = "#8a4518";
+    ctx.fillRect(x + 6, 130, 6, 3);
   }
 
   function renderTeams(container, onPick, exclude) {

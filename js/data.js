@@ -167,6 +167,9 @@
         .sort(function (a, b) { return b.rating - a.rating; });
       return list[skip || 0] || list[0];
     }
+    const manning = roster.find(function (p) {
+      return p.name === "Peyton Manning" && p.pos === "QB";
+    });
     const wr = roster.filter(function (p) { return p.pos === "WR"; })
       .sort(function (a, b) {
         if (a.primary) return -1;
@@ -174,7 +177,7 @@
         return b.rating - a.rating;
       });
     return {
-      QB: best("QB"),
+      QB: manning || best("QB"),
       RB: best("RB"),
       WR1: wr[0],
       WR2: wr[1] || wr[0],
