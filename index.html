@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a1208">
+  <meta name="description" content="Tommy Bowl is an unofficial fan-made retro college football game that runs in the browser.">
+  <title>Tommy Bowl</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="rotate-hint" aria-hidden="true">
+    <div class="rotate-card">
+      <div class="rotate-phone"></div>
+      <p>Rotate to landscape</p>
+      <p class="muted">Tommy Bowl plays best sideways on a phone.</p>
+    </div>
+  </div>
+
+  <div id="app">
+    <canvas id="game" width="480" height="270" aria-label="Tommy Bowl game field"></canvas>
+
+    <div id="ui">
+      <section id="screen-title" class="screen active">
+        <div class="panel title-panel">
+          <p class="eyebrow">UNOFFICIAL FAN GAME</p>
+          <h1>TOMMY<br>BOWL</h1>
+          <p class="tagline">8-bit college football</p>
+          <button class="btn primary" data-action="menu">PRESS START</button>
+          <p class="legal">Not affiliated with the NCAA, any conference, or any school. Team colors only. Original code, art, and sound.</p>
+        </div>
+      </section>
+
+      <section id="screen-menu" class="screen">
+        <div class="panel">
+          <h2>MAIN MENU</h2>
+          <button class="btn primary" data-action="exhibition">EXHIBITION</button>
+          <button class="btn" data-action="dynasty-new">NEW DYNASTY</button>
+          <button class="btn" data-action="dynasty-continue" id="btn-continue">CONTINUE DYNASTY</button>
+          <button class="btn" data-action="roster">ROSTERS</button>
+          <button class="btn" data-action="howto">HOW TO PLAY</button>
+          <button class="btn ghost" data-action="title">BACK</button>
+        </div>
+      </section>
+
+      <section id="screen-howto" class="screen">
+        <div class="panel wide">
+          <h2>HOW TO PLAY</h2>
+          <div class="howto-grid">
+            <div>
+              <h3>GOAL</h3>
+              <p>Score more points before the clock hits 0:00 in the 4th. Touchdown 6, extra point 1, two-point try 2, field goal 3, safety 2.</p>
+              <h3>PLAY CALLING</h3>
+              <p>Pick an offense or defense call every snap. On 4th down you can punt or try a field goal.</p>
+            </div>
+            <div>
+              <h3>CONTROLS</h3>
+              <p><b>Move</b> stick, WASD, arrows, or left gamepad stick.</p>
+              <p><b>A / Z / Space</b> snap, dive, tackle, throw, or kick.</p>
+              <p><b>B / X</b> juke on offense, switch defender, or cycle receivers.</p>
+              <p><b>Turbo / C / Shift</b> burst of speed.</p>
+              <p><b>Start / Esc</b> pause.</p>
+            </div>
+            <div>
+              <h3>PASSING</h3>
+              <p>After the snap, cycle to a receiver, then throw. You take control of the target. Catch with A if the ball is close.</p>
+              <h3>DYNASTY</h3>
+              <p>Pick a school, play or sim a season, recruit, and chase a title. Saves stay in this browser. Tennessee legends stay on the roster.</p>
+            </div>
+          </div>
+          <button class="btn primary" data-action="menu">BACK</button>
+        </div>
+      </section>
+
+      <section id="screen-roster" class="screen">
+        <div class="panel wide">
+          <h2>ROSTERS</h2>
+          <div class="team-pick-row">
+            <button class="btn small" data-action="roster-prev">◀</button>
+            <div id="roster-team-label" class="team-label">TENNESSEE</div>
+            <button class="btn small" data-action="roster-next">▶</button>
+          </div>
+          <button class="btn small" data-action="roster-tenn">JUMP TO TENNESSEE</button>
+          <div id="roster-list" class="roster-list"></div>
+          <button class="btn primary" data-action="menu">BACK</button>
+        </div>
+      </section>
+
+      <section id="screen-pick" class="screen">
+        <div class="panel wide">
+          <h2 id="pick-title">PICK YOUR TEAM</h2>
+          <p id="pick-sub" class="muted">Tennessee is ready on Rocky Top.</p>
+          <button class="btn primary" data-action="pick-tenn">PLAY AS TENNESSEE</button>
+          <div id="team-grid" class="team-grid"></div>
+          <button class="btn ghost" data-action="menu">BACK</button>
+        </div>
+      </section>
+
+      <section id="screen-opp" class="screen">
+        <div class="panel wide">
+          <h2>PICK OPPONENT</h2>
+          <div id="opp-grid" class="team-grid"></div>
+          <button class="btn ghost" data-action="exhibition">BACK</button>
+        </div>
+      </section>
+
+      <section id="screen-dynasty" class="screen">
+        <div class="panel wide">
+          <div class="dyn-head">
+            <div>
+              <p class="eyebrow" id="dyn-season">SEASON 1</p>
+              <h2 id="dyn-team">TENNESSEE</h2>
+            </div>
+            <div class="dyn-record" id="dyn-record">0-0</div>
+          </div>
+          <p id="dyn-status" class="status-line"></p>
+          <div class="dyn-actions">
+            <button class="btn primary" data-action="dyn-play">PLAY GAME</button>
+            <button class="btn" data-action="dyn-sim">SIM GAME</button>
+            <button class="btn" data-action="dyn-sim-week">SIM WEEK</button>
+            <button class="btn" data-action="roster-dyn">ROSTER</button>
+            <button class="btn" data-action="dyn-standings">STANDINGS</button>
+            <button class="btn" data-action="dyn-schedule">SCHEDULE</button>
+            <button class="btn ghost" data-action="menu">SAVE &amp; MENU</button>
+          </div>
+          <div id="dyn-news" class="news"></div>
+        </div>
+      </section>
+
+      <section id="screen-standings" class="screen">
+        <div class="panel wide">
+          <h2>STANDINGS</h2>
+          <div id="standings-body" class="table-wrap"></div>
+          <button class="btn primary" data-action="dynasty-hub">BACK</button>
+        </div>
+      </section>
+
+      <section id="screen-schedule" class="screen">
+        <div class="panel wide">
+          <h2>SCHEDULE</h2>
+          <div id="schedule-body" class="table-wrap"></div>
+          <button class="btn primary" data-action="dynasty-hub">BACK</button>
+        </div>
+      </section>
+
+      <section id="screen-recruit" class="screen">
+        <div class="panel wide">
+          <h2>RECRUITING</h2>
+          <p class="muted">Sign one recruit. Stars can transfer in later seasons. Tennessee legends never leave.</p>
+          <div id="recruit-list" class="recruit-list"></div>
+          <button class="btn" data-action="recruit-skip">SKIP RECRUITING</button>
+        </div>
+      </section>
+
+      <section id="screen-post" class="screen">
+        <div class="panel">
+          <h2 id="post-title">FINAL</h2>
+          <p id="post-score" class="big-score"></p>
+          <p id="post-note" class="muted"></p>
+          <button class="btn primary" data-action="post-continue">CONTINUE</button>
+        </div>
+      </section>
+
+      <section id="screen-pause" class="screen overlay">
+        <div class="panel">
+          <h2>PAUSED</h2>
+          <button class="btn primary" data-action="resume">RESUME</button>
+          <button class="btn" data-action="sim-rest">SIM REST OF GAME</button>
+          <button class="btn ghost" data-action="quit-game">QUIT TO MENU</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="playcall" class="playcall hidden">
+      <div class="playcall-card">
+        <p class="eyebrow" id="pc-down">1ST &amp; 10</p>
+        <h2 id="pc-title">CALL A PLAY</h2>
+        <div id="pc-buttons" class="pc-buttons"></div>
+      </div>
+    </div>
+
+    <div id="choice" class="playcall hidden">
+      <div class="playcall-card">
+        <h2 id="choice-title">CHOOSE</h2>
+        <div id="choice-buttons" class="pc-buttons"></div>
+      </div>
+    </div>
+
+    <div id="touch" class="touch hidden">
+      <div id="stick" class="stick">
+        <div id="stick-knob" class="stick-knob"></div>
+      </div>
+      <div class="touch-right">
+        <button class="tbtn turbo" id="btn-turbo" type="button">TURBO</button>
+        <button class="tbtn b" id="btn-b" type="button">B</button>
+        <button class="tbtn a" id="btn-a" type="button">A</button>
+      </div>
+      <button class="tbtn pause" id="btn-pause" type="button">II</button>
+    </div>
+  </div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/input.js"></script>
+  <script src="./js/match.js"></script>
+  <script src="./js/dynasty.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
